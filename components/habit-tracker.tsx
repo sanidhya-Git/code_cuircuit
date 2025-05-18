@@ -24,13 +24,12 @@ export default function HabitTracker() {
   const [selectedDate, setSelectedDate] = useState<Date>(new Date())
   const dateKey = format(selectedDate, "yyyy-MM-dd")
 
-  // Load habits from localStorage on component mount
   useEffect(() => {
     const storedHabits = localStorage.getItem(`habits-${dateKey}`)
     if (storedHabits) {
       setHabits(JSON.parse(storedHabits))
     } else {
-      // If no habits for this date, check if we have habits from previous days to copy
+
       const previousDayHabits = localStorage.getItem("habits-template")
       if (previousDayHabits) {
         const parsedHabits = JSON.parse(previousDayHabits).map((habit: Habit) => ({
@@ -45,7 +44,7 @@ export default function HabitTracker() {
     }
   }, [dateKey])
 
-  // Update progress whenever habits change
+
   useEffect(() => {
     if (habits.length === 0) {
       setProgress(0)
@@ -56,10 +55,10 @@ export default function HabitTracker() {
     const newProgress = Math.round((completedCount / habits.length) * 100)
     setProgress(newProgress)
 
-    // Save to localStorage whenever habits change
+
     localStorage.setItem(`habits-${dateKey}`, JSON.stringify(habits))
 
-    // Also save a template of current habits (without completion status)
+
     const habitsTemplate = habits.map((habit) => ({
       id: habit.id,
       name: habit.name,

@@ -11,7 +11,7 @@ const inter = Inter({ subsets: ["latin"] })
 export const metadata: Metadata = {
   title: "HabitTrack - Daily Habit Tracker",
   description: "Track and manage your daily habits with ease",
-    generator: 'v0.dev'
+   
 }
 
 export default function RootLayout({
